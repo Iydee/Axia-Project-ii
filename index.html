@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EdTech UI – Auth + Landing + Dashboard (APIs)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .container-max {
+        max-width: 1100px;
+      }
+      .link {
+        @apply text-indigo-600 hover:text-indigo-700;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- Global Nav -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-gray-200 hidden"
+    >
+      <nav
+        class="container mx-auto container-max px-4 py-3 flex items-center justify-between"
+      >
+        <a href="#home" class="flex items-center gap-2">
+          <div
+            class="w-9 h-9 rounded-2xl bg-indigo-600 grid place-items-center text-white font-bold"
+          >
+            E
+          </div>
+          <span class="font-semibold">EduFlow</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" class="hover:text-indigo-600">Home</a>
+          <a href="#features" class="hover:text-indigo-600">Features</a>
+          <a href="#about" class="hover:text-indigo-600">About</a>
+          <a href="#contact" class="hover:text-indigo-600">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="#login"
+            class="text-sm px-4 py-2 rounded-xl hover:bg-gray-100"
+            >Login</a
+          >
+          <a
+            href="#signup"
+            class="text-sm px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700"
+            >Sign Up</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- Dashboard -->
+    <div id="app-shell" class="hidden">
+      <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside
+          class="w-64 bg-white border-r border-gray-200 hidden md:flex md:flex-col"
+        >
+          <div
+            class="px-4 py-4 border-b border-gray-200 flex items-center gap-2"
+          >
+            <div
+              class="w-9 h-9 rounded-2xl bg-indigo-600 grid place-items-center text-white font-bold"
+            >
+              E
+            </div>
+            <span class="font-semibold">EduFlow</span>
+          </div>
+          <nav class="flex-1 p-3 text-sm">
+            <a
+              data-route="#app"
+              class="navlink block px-3 py-2 rounded-lg hover:bg-indigo-50"
+              >🏠 Dashboard</a
+            >
+            <a
+              data-route="#app/courses"
+              class="navlink block px-3 py-2 rounded-lg hover:bg-indigo-50"
+              >📚 Courses</a
+            >
+            <a
+              data-route="#app/assignments"
+              class="navlink block px-3 py-2 rounded-lg hover:bg-indigo-50"
+              >✅ Assignments</a
+            >
+            <a
+              data-route="#app/profile"
+              class="navlink block px-3 py-2 rounded-lg hover:bg-indigo-50"
+              >👤 Profile</a
+            >
+          </nav>
+          <div class="p-3 border-t border-gray-200">
+            <button
+              id="logoutBtn"
+              class="w-full text-sm px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+            >
+              Log out
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1">
+          <!-- Topbar -->
+          <div
+            class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-gray-200"
+          >
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div class="md:hidden">
+                <button id="openMenu" class="px-3 py-2 rounded-lg bg-gray-100">
+                  ☰
+                </button>
+              </div>
+              <div class="font-semibold" id="pageTitle">Dashboard</div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="text-sm text-gray-500 hidden sm:inline"
+                  id="topUserEmail"
+                  >—</span
+                >
+                <img
+                  id="topUserAvatar"
+                  src=""
+                  alt="avatar"
+                  class="w-8 h-8 rounded-full ring-2 ring-indigo-100 hidden"
+                />
+              </div>
+            </div>
+          </div>
+          <!-- Content -->
+          <section id="app-view" class="p-4 md:p-6"></section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Views Container -->
+    <main id="views" class="min-h-screen"></main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 hidden"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
